@@ -1,0 +1,820 @@
+/* ============================================
+   ClassicModels Analytics — Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.8);
+  --bg-card-hover: rgba(51, 65, 85, 0.6);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-primary: #6366f1;
+  --accent-secondary: #8b5cf6;
+  --accent-success: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-info: #06b6d4;
+  --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --gradient-success: linear-gradient(135deg, #10b981, #06b6d4);
+  --gradient-warning: linear-gradient(135deg, #f59e0b, #f97316);
+  --gradient-danger: linear-gradient(135deg, #ef4444, #f97316);
+  --border-color: rgba(51, 65, 85, 0.5);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.app-layout {
+  min-height: 100vh;
+}
+
+.app-layout .ant-layout-sider {
+  background: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-color);
+}
+
+.app-layout .ant-layout-header {
+  background: rgba(15, 23, 42, 0.8) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-layout .ant-layout-content {
+  padding: 24px;
+  background: var(--bg-primary);
+  min-height: calc(100vh - 64px);
+}
+
+/* Sidebar */
+.sidebar-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.sidebar-logo h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-logo .logo-icon {
+  font-size: 22px;
+  color: var(--accent-primary);
+}
+
+.ant-menu-dark {
+  background: transparent !important;
+}
+
+.ant-menu-dark .ant-menu-item {
+  margin: 4px 8px !important;
+  border-radius: var(--radius-sm) !important;
+  transition: var(--transition) !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: var(--gradient-primary) !important;
+}
+
+.ant-menu-dark .ant-menu-item:hover:not(.ant-menu-item-selected) {
+  background: var(--bg-card-hover) !important;
+}
+
+/* ============================================
+   KPI Cards
+   ============================================ */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.kpi-card.revenue::before { background: var(--gradient-primary); }
+.kpi-card.orders::before { background: var(--gradient-success); }
+.kpi-card.customers::before { background: var(--gradient-warning); }
+.kpi-card.products::before { background: var(--gradient-danger); }
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--accent-primary);
+}
+
+.kpi-card .kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.kpi-card.revenue .kpi-icon { background: rgba(99, 102, 241, 0.15); color: #6366f1; }
+.kpi-card.orders .kpi-icon { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.kpi-card.customers .kpi-icon { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.kpi-card.products .kpi-icon { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+.kpi-card .kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.kpi-card .kpi-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   Chart Cards
+   ============================================ */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.chart-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.chart-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ============================================
+   Page Headers
+   ============================================ */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ============================================
+   Filters Bar
+   ============================================ */
+.filters-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+/* ============================================
+   Tables (Ant Design overrides)
+   ============================================ */
+.ant-table {
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden;
+}
+
+.ant-table-wrapper .ant-table {
+  background: var(--bg-card) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  font-weight: 600 !important;
+  color: var(--text-secondary) !important;
+  text-transform: uppercase;
+  font-size: 12px !important;
+  letter-spacing: 0.5px;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3) !important;
+  transition: var(--transition);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--bg-card-hover) !important;
+}
+
+.ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+/* ============================================
+   Pivot Table — Full Dark Mode + Layout Fix
+   ============================================ */
+.pivot-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  overflow-x: auto;
+}
+
+/* ---- Main UI table layout ---- */
+.pivot-container .pvtUi {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px;
+}
+
+.pivot-container .pvtUi > tbody > tr > td {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  vertical-align: top;
+}
+
+/* ---- Renderer cell (top-left) ---- */
+.pivot-container .pvtUi > tbody > tr:first-child > td:first-child {
+  min-width: 160px;
+  padding-bottom: 8px !important;
+}
+
+/* ---- Aggregator + Value area (pvtVals) ---- */
+.pivot-container .pvtVals {
+  background: rgba(30, 41, 59, 0.6) !important;
+  border: 1px dashed rgba(99, 102, 241, 0.3) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 12px !important;
+  min-width: 200px;
+}
+
+/* Make aggregator and value dropdowns inline */
+.pivot-container .pvtVals br {
+  display: none;
+}
+
+.pivot-container .pvtVals .pvtDropdown,
+.pivot-container .pvtVals select {
+  display: inline-block !important;
+  min-width: 120px;
+  margin: 2px 4px !important;
+}
+
+/* ---- Columns drop zone (top-right) ---- */
+.pivot-container .pvtCols {
+  background: rgba(6, 182, 212, 0.06) !important;
+  border: 1px dashed rgba(6, 182, 212, 0.3) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 12px !important;
+  min-height: 44px;
+}
+
+/* ---- Unused fields area (bottom-left) ---- */
+.pivot-container .pvtUnused {
+  background: rgba(30, 41, 59, 0.4) !important;
+  border: 1px dashed rgba(148, 163, 184, 0.2) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 12px !important;
+  min-width: 180px;
+}
+
+.pivot-container .pvtUnused.pvtHorizList li,
+.pivot-container .pvtUnused.pvtVertList li {
+  background: transparent !important;
+}
+
+/* ---- Rows drop zone (middle) ---- */
+.pivot-container .pvtRows {
+  background: rgba(139, 92, 246, 0.06) !important;
+  border: 1px dashed rgba(139, 92, 246, 0.3) !important;
+  border-radius: var(--radius-md) !important;
+  padding: 10px 12px !important;
+  min-height: 44px;
+  min-width: 140px;
+}
+
+/* ---- Axis containers shared ---- */
+.pivot-container .pvtAxisContainer {
+  background: transparent !important;
+}
+
+/* ---- Draggable attribute tags ---- */
+.pivot-container .pvtAttr {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: grab;
+  transition: all 0.2s ease;
+  margin: 3px !important;
+  display: inline-block;
+}
+
+.pivot-container .pvtAttr:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+}
+
+.pivot-container .pvtAxisContainer li span.pvtAttr {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 12px;
+}
+
+/* Triangle icon on attrs */
+.pivot-container .pvtTriangle {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ---- Result table ---- */
+.pivot-container .pvtOutput {
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+
+.pivot-container table.pvtTable {
+  font-size: 13px;
+  background: var(--bg-secondary) !important;
+  border-collapse: collapse;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.pivot-container .pvtTable thead tr th,
+.pivot-container .pvtTable tbody tr th {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  padding: 8px 12px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pivot-container .pvtTable tbody tr td {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  padding: 8px 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pivot-container .pvtGrandTotal,
+.pivot-container .pvtTotal {
+  background: rgba(99, 102, 241, 0.12) !important;
+  font-weight: 700 !important;
+  color: #a5b4fc !important;
+}
+
+/* ---- Row/Col axis labels in table ---- */
+.pivot-container .pvtAxisLabel {
+  background: rgba(99, 102, 241, 0.2) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  letter-spacing: 0.5px;
+}
+
+/* ---- ALL native select elements ---- */
+.pivot-container select,
+.pivot-container .pvtAttr select,
+.pivot-container .pvtAggregator,
+.pivot-container .pvtRenderer,
+.pivot-container .pvtVals select {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 6px 10px !important;
+  font-size: 12px;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+/* ---- Custom Dropdown (pvtDropdown) ---- */
+.pivot-container .pvtDropdownValue.pvtDropdownCurrent {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 6px 10px !important;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+.pivot-container .pvtDropdownValue.pvtDropdownCurrent.pvtDropdownCurrentOpen {
+  border-color: var(--accent-primary) !important;
+}
+
+.pivot-container .pvtDropdownMenu {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-lg) !important;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.pivot-container .pvtDropdownValue {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  padding: 6px 12px !important;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.pivot-container .pvtDropdownValue:hover {
+  background: var(--bg-card-hover) !important;
+  background-color: var(--bg-card-hover) !important;
+}
+
+.pivot-container .pvtDropdownActiveValue {
+  background: var(--accent-primary) !important;
+  background-color: var(--accent-primary) !important;
+  color: white !important;
+}
+
+/* ---- Native select option items ---- */
+.pivot-container select option {
+  background: var(--bg-primary) !important;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  padding: 6px 10px;
+}
+
+.pivot-container select option:checked {
+  background: var(--accent-primary) !important;
+  background-color: var(--accent-primary) !important;
+  color: white !important;
+}
+
+/* ---- Filter box popup ---- */
+.pivot-container .pvtFilterBox {
+  background: var(--bg-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+  z-index: 1000;
+}
+
+.pivot-container .pvtFilterBox h4 {
+  color: var(--text-primary) !important;
+}
+
+.pivot-container .pvtFilterBox p {
+  color: var(--text-secondary) !important;
+}
+
+.pivot-container .pvtFilterBox .pvtSearch {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 4px 8px;
+  width: 100%;
+}
+
+.pivot-container .pvtFilterBox .pvtCheckContainer {
+  background: var(--bg-primary) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-sm);
+}
+
+.pivot-container .pvtFilterBox .pvtCheckContainer p,
+.pivot-container .pvtFilterBox .pvtCheckContainer p label {
+  color: var(--text-primary) !important;
+}
+
+.pivot-container .pvtFilterBox button {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 4px 12px !important;
+  cursor: pointer;
+  margin: 2px;
+}
+
+.pivot-container .pvtFilterBox button:hover {
+  opacity: 0.8;
+}
+
+/* ---- Renderer area ---- */
+.pivot-container .pvtRendererArea {
+  background: var(--bg-secondary) !important;
+}
+
+
+
+/* ============================================
+   Chatbot
+   ============================================ */
+.chat-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  z-index: 1000;
+}
+
+.chat-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(99, 102, 241, 0.6);
+}
+
+.chat-panel {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  width: 400px;
+  max-height: 520px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-panel-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+}
+
+.chat-message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: var(--gradient-primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-message.bot {
+  align-self: flex-start;
+  background: rgba(51, 65, 85, 0.6);
+  color: var(--text-primary);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-message.bot .sql-display {
+  margin-top: 8px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--accent-success);
+  word-break: break-all;
+}
+
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  color: var(--text-primary);
+  font-size: 13px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.chat-input-area input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.chat-input-area button {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 8px 16px;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 14px;
+}
+
+.chat-input-area button:hover {
+  opacity: 0.9;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-card-hover) 50%, var(--bg-secondary) 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  .app-layout .ant-layout-content {
+    padding: 12px;
+  }
+
+  .kpi-card .kpi-value {
+    font-size: 22px;
+  }
+
+  .chat-panel {
+    width: calc(100vw - 32px);
+    right: 16px;
+    bottom: 80px;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   Status Tags
+   ============================================ */
+.status-shipped { color: var(--accent-success); }
+.status-resolved { color: var(--accent-info); }
+.status-cancelled { color: var(--accent-danger); }
+.status-on-hold { color: var(--accent-warning); }
+.status-disputed { color: #f97316; }
+.status-in-process { color: var(--accent-primary); }
